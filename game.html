@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Your Chronicle風ホームページ</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ゲーム画面全体 -->
+    <div class="game-screen">
+
+        <!-- ① 上部 -->
+        <header class="top-bar">
+            <div>
+                <h1>Village</h1>
+                <p>A small village. The people live on farming and logging.</p>
+            </div>
+
+            <div class="top-buttons">
+                <button>Quit</button>
+                <button>Back</button>
+            </div>
+        </header>
+
+
+        <!-- 画面の中央部分 -->
+        <div class="game-layout">
+
+            <!-- ② 左側のメニュー -->
+            <aside class="side-menu">
+
+                <h2>Main Menu</h2>
+
+                
+<nav class="menu-buttons">
+
+    <button class="active" data-screen="main">
+        Main
+    </button>
+
+    <button data-screen="party">
+        Party
+    </button>
+
+    <button data-screen="ritual">
+        Ritual
+    </button>
+
+    <button data-screen="routine">
+        Routine
+    </button>
+
+    <button data-screen="story">
+        Story
+    </button>
+
+    <button data-screen="shop">
+        Shop
+    </button>
+
+    <button data-screen="achievements">
+        Achievements
+    </button>
+
+    <button data-screen="options">
+        Options
+    </button>
+
+    <button data-screen="other">
+        Other
+    </button>
+
+</nav>
+
+
+            </aside>
+
+
+            <!-- ③ 中央のメイン画面 -->
+           
+<main class="main-content">
+
+    <!-- Main画面 -->
+    <section class="game-page active" id="page-main">
+
+        <h2>Village</h2>
+
+        <!-- 今まで作ったアクション欄をここに残す -->
+        <div class="action-columns">
+
+            <section class="action-column">
+                <h3>Instant Action</h3>
+                <button id="motivate-button">
+                    Get Motivated!
+                </button>
+                <button id="sandwich-button">
+                    Eat Anchovy Sandwich
+                </button>
+            </section>
+
+            <section class="action-column">
+                <h3>Loop Action</h3>
+                <button>Rest</button>
+                <button>Pray</button>
+            </section>
+
+            <section class="action-column">
+                <h3>Upgrade Action</h3>
+                <button>Talk with Father</button>
+                <button>Learn Tactics</button>
+            </section>
+
+            <section class="action-column">
+                <h3>Next Action</h3>
+                <button>A Girl is Crying</button>
+                <button>Talk with Priest</button>
+            </section>
+
+            <section class="action-column">
+                <h3>Dungeon</h3>
+                <button>Riverbank</button>
+                <button>Waterfall</button>
+            </section>
+
+        </div>
+
+    </section>
+
+
+    <!-- Party画面 -->
+    <section class="game-page" id="page-party">
+
+        <h2>Party</h2>
+
+        <div class="info-card">
+
+            <h3>Members</h3>
+
+            <p>Hero - Level 1</p>
+            <p>Attack：10</p>
+            <p>Defense：5</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Ritual画面 -->
+    <section class="game-page" id="page-ritual">
+
+        <h2>Ritual</h2>
+
+        <div class="info-card">
+
+            <h3>Available Rituals</h3>
+
+            <p>Basic Ritual</p>
+            <p>Advanced Ritual</p>
+
+            <button>Start Ritual</button>
+
+        </div>
+
+    </section>
+
+
+  
+<!-- Routine画面 -->
+<section class="game-page" id="page-routine">
+
+    <h2>Routine</h2>
+
+    <div class="info-card">
+
+        <h3>Routine Settings</h3>
+
+        <div class="routine-row">
+            <span>Rest</span>
+            <span class="status-label">Enabled</span>
+        </div>
+
+        <div class="routine-row">
+            <span>Pray</span>
+            <span class="status-label">Enabled</span>
+        </div>
+
+        <div class="routine-row">
+            <span>Concentrate</span>
+            <span class="status-label">Disabled</span>
+        </div>
+
+        <div class="routine-row">
+            <span>Make Medicine</span>
+            <span class="status-label">Disabled</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Story画面 -->
+<section class="game-page" id="page-story">
+
+    <h2>Story</h2>
+
+    <div class="story-list">
+
+        <div class="story-entry">
+            <span class="story-number">01</span>
+
+            <div>
+                <h3>Village</h3>
+                <p>A peaceful life in a small village.</p>
+                <span class="unlocked">Unlocked</span>
+            </div>
+        </div>
+
+        <div class="story-entry">
+            <span class="story-number">02</span>
+
+            <div>
+                <h3>Leaving Home</h3>
+                <p>Your journey is about to begin.</p>
+                <span class="locked">Locked</span>
+            </div>
+        </div>
+
+        <div class="story-entry">
+            <span class="story-number">03</span>
+
+            <div>
+                <h3>Unknown World</h3>
+                <p>A new adventure awaits.</p>
+                <span class="locked">Locked</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Shop画面 -->
+<section class="game-page" id="page-shop">
+
+    <h2>Shop</h2>
+
+    <div class="shop-grid">
+
+        <div class="shop-item">
+            <h3>Herb</h3>
+            <p>Useful natural ingredients.</p>
+            <p>Price：10 Gold</p>
+            <button disabled>Coming Soon</button>
+        </div>
+
+        <div class="shop-item">
+            <h3>Medicine</h3>
+            <p>Restores your health.</p>
+            <p>Price：20 Gold</p>
+            <button disabled>Coming Soon</button>
+        </div>
+
+        <div class="shop-item">
+            <h3>Water</h3>
+            <p>Clean water for crafting.</p>
+            <p>Price：5 Gold</p>
+            <button disabled>Coming Soon</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Achievements画面 -->
+<section class="game-page" id="page-achievements">
+
+    <h2>Achievements</h2>
+
+    <div class="info-card">
+
+        <h3>Progress</h3>
+
+        <div class="achievement-item">
+            <span>First Step</span>
+            <span class="unlocked">Unlocked</span>
+        </div>
+
+        <div class="achievement-item">
+            <span>Action Beginner</span>
+            <span class="locked">Locked</span>
+        </div>
+
+        <div class="achievement-item">
+            <span>Great Adventurer</span>
+            <span class="locked">Locked</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Options画面 -->
+<section class="game-page" id="page-options">
+
+    <h2>Options</h2>
+
+    <div class="info-card">
+
+        <h3>Game Settings</h3>
+
+        <div class="routine-row">
+            <span>Sound</span>
+            <span>ON</span>
+        </div>
+
+        <div class="routine-row">
+            <span>Animation</span>
+            <span>ON</span>
+        </div>
+
+        <div class="routine-row">
+            <span>Display</span>
+            <span>Normal</span>
+        </div>
+
+        <div class="routine-row">
+            <span>Language</span>
+            <span>English</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Other画面 -->
+<section class="game-page" id="page-other">
+
+    <h2>Other</h2>
+
+    <div class="info-card">
+
+        <h3>Help & Information</h3>
+
+        <p>Game Guide</p>
+        <p>About This Game</p>
+        <p>Credits</p>
+        <p>Contact</p>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+            <!-- ④ 右側の情報 -->
+            <aside class="status-panel">
+
+                <h2>Status</h2>
+
+                <p>
+    Action：
+    <span id="action-value">4.0</span>/4.0
+
+    <p>
+    実行回数：
+    <span id="action-count">0</span>
+</p>
+</p>
+                <p>Stamina：0.0/3.0</p>
+                <p>Inspiration：5/100</p>
+                <p>Habit：0/6</p>
+
+                <hr>
+
+                <h3>Etc</h3>
+
+                <p>Gold：12/40</p>
+                <p>Destiny：10/35</p>
+                <p>Physical Seed：0/15</p>
+
+            </aside>
+
+        </div>
+
+
+        <!-- ⑤ 下部のログ -->
+        
+<footer class="game-log">
+
+    <p>Exp：5</p>
+
+    <hr>
+
+    <p>--- Game Log ---</p>
+
+    <p id="game-message">Ready.</p>
+
+    <div id="game-history"></div>
+
+</footer>
+
+
+    </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

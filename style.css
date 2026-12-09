@@ -1,0 +1,831 @@
+/* デザインの基本設定 */
+
+:root {
+    --background: #eeeeee;
+    --panel: #ffffff;
+    --sub-panel: #f7f7f7;
+    --border-color: #cccccc;
+    --main-text: #333333;
+    --sub-text: #777777;
+    --accent: #d58b8b;
+}
+
+/* =========================
+   1. ページ全体
+========================= */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #dddddd;
+    font-family: Arial, sans-serif;
+    color: #333333;
+}
+
+
+/* =========================
+   2. ゲーム画面全体
+========================= */
+
+.game-screen {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+}
+
+
+/* =========================
+   3. 上部バー
+========================= */
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #cccccc;
+    background-color: #f7f7f7;
+}
+
+.top-bar h1 {
+    margin: 0 0 5px;
+    font-size: 22px;
+}
+
+.top-bar p {
+    margin: 0;
+    font-size: 12px;
+    color: #666666;
+}
+
+
+/* =========================
+   4. 上部ボタン
+========================= */
+
+.top-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+
+/* =========================
+   5. 画面中央のレイアウト
+========================= */
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 220px;
+    gap: 12px;
+    align-items: start;
+}
+
+
+/* =========================
+   6. 左側メニュー
+========================= */
+
+.side-menu {
+    padding: 10px;
+    border: 1px solid #cccccc;
+    background-color: #f7f7f7;
+}
+
+.side-menu h2 {
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+
+/* =========================
+   7. 中央のメイン画面
+========================= */
+
+.main-content {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #cccccc;
+}
+
+.main-content h2 {
+    font-size: 18px;
+    margin-top: 5px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #dddddd;
+}
+
+
+/* =========================
+   8. 操作パネル
+========================= */
+
+.action-columns {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.action-column {
+    min-width: 0;
+    padding: 7px;
+    border: 1px solid #dddddd;
+    background-color: #fafafa;
+}
+
+.action-column h3 {
+    font-size: 13px;
+    font-style: italic;
+    text-decoration: underline;
+
+    min-height: 25px;
+
+    margin-top: 5px;
+    padding-bottom: 5px;
+
+    border-bottom: 1px solid #cccccc;
+}
+
+
+/* =========================
+   9. 右側ステータス
+========================= */
+
+.status-panel {
+    padding: 10px;
+    border: 1px solid #cccccc;
+    background-color: #f7f7f7;
+}
+
+.status-panel h2 {
+    font-size: 16px;
+}
+
+.status-panel h3 {
+    font-size: 14px;
+}
+
+.status-panel p {
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+
+/* =========================
+   10. ボタン共通デザイン
+========================= */
+
+button {
+    width: 100%;
+    padding: 8px 5px;
+    border: 1px solid #aaaaaa;
+    border-radius: 2px;
+    background-color: #eeeeee;
+    color: #333333;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #dddddd;
+}
+
+
+/* 上部ボタンだけ幅を自動調整 */
+
+.top-buttons button {
+    width: auto;
+    min-width: 55px;
+}
+
+
+/* =========================
+   11. 下部ログ
+========================= */
+
+.game-log {
+    margin-top: 12px;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    background-color: #f7f7f7;
+    font-size: 12px;
+}
+
+.game-log p {
+    margin: 5px 0;
+}
+
+
+/* =========================
+   12. 小さい画面への対応
+========================= */
+
+@media (max-width: 1000px) {
+    .game-layout {
+        grid-template-columns: 150px minmax(0, 1fr);
+    }
+
+    .status-panel {
+        grid-column: 1 / -1;
+    }
+
+    .action-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .action-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .side-menu {
+        grid-column: 1;
+    }
+
+    .menu-buttons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .status-panel {
+        grid-column: 1;
+    }
+
+    .top-bar {
+        align-items: flex-start;
+        gap: 10px;
+        flex-direction: column;
+    }
+}
+
+/* ゲーム内アクションボタン */
+
+.action-column button {
+    width: 100%;
+    min-height: 40px;
+
+    margin-bottom: 5px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #888888;
+    border-radius: 0;
+
+    color: #333333;
+    font-size: 12px;
+}
+
+/* マウスを乗せたとき */
+
+.action-column button:hover {
+    filter: brightness(0.94);
+}
+
+/* 進行状況25% */
+
+.progress-25 {
+    background: linear-gradient(
+        to right,
+        #d58b8b 0%,
+        #d58b8b 25%,
+        #ffffff 25%,
+        #ffffff 100%
+    ) !important;
+}
+
+/* 進行状況60% */
+
+.progress-60 {
+    background: linear-gradient(
+        to right,
+        #d58b8b 0%,
+        #d58b8b 60%,
+        #ffffff 60%,
+        #ffffff 100%
+    ) !important;
+}
+
+/* ステータス情報 */
+
+.status-panel {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+}
+
+.status-panel p {
+    padding: 5px 0;
+    margin: 5px 0;
+
+    font-size: 12px;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+
+/* 使用できないボタン */
+
+button:disabled {
+    background-color: #dddddd;
+    color: #999999;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* ゲームログ */
+
+#game-history {
+    max-height: 160px;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+#game-history p {
+    padding: 5px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 11px;
+}
+
+
+/* =========================
+   ゲーム画面の切り替え
+========================= */
+
+/* 普段は非表示 */
+
+.game-page {
+    display: none;
+}
+
+/* 選択された画面だけ表示 */
+
+.game-page.active {
+    display: block;
+}
+
+
+/* =========================
+   選択中のメニュー
+========================= */
+
+.menu-buttons button.active {
+    background-color: #d6d6d6;
+    border-color: #666666;
+    font-weight: bold;
+}
+
+
+/* =========================
+   情報パネル
+========================= */
+
+.info-card {
+    padding: 12px;
+    margin-top: 10px;
+
+    background-color: #fafafa;
+
+    border: 1px solid #cccccc;
+}
+
+.info-card h3 {
+    font-size: 14px;
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 8px;
+}
+
+.info-card p {
+    font-size: 12px;
+    padding: 5px 0;
+}
+
+
+/* 選択中の画面の見出し */
+
+.game-page h2 {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #cccccc;
+}
+
+/* Partyなどの画面 */
+
+.info-card {
+    min-height: 140px;
+}
+
+/* メニューの選択状態 */
+
+.menu-buttons button.active {
+    background-color: #d0d0d0;
+    border: 1px solid #666666;
+    color: #222222;
+}
+
+
+/* =========================
+   Routine画面
+========================= */
+
+.routine-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px;
+
+    border-bottom: 1px solid #eeeeee;
+
+    font-size: 12px;
+}
+
+.status-label {
+    padding: 3px 8px;
+
+    border: 1px solid #aaaaaa;
+
+    font-size: 10px;
+    background-color: #eeeeee;
+}
+
+
+/* =========================
+   Story画面
+========================= */
+
+.story-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.story-entry {
+    display: flex;
+    gap: 15px;
+
+    padding: 12px;
+
+    border: 1px solid #cccccc;
+    background-color: #fafafa;
+}
+
+.story-number {
+    font-size: 20px;
+    font-weight: bold;
+    color: #888888;
+}
+
+.story-entry h3 {
+    font-size: 14px;
+    margin: 0 0 6px;
+}
+
+.story-entry p {
+    font-size: 11px;
+    margin: 5px 0;
+}
+
+.unlocked {
+    color: #57805b;
+    font-size: 11px;
+}
+
+.locked {
+    color: #999999;
+    font-size: 11px;
+}
+
+
+/* =========================
+   Shop画面
+========================= */
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.shop-item {
+    padding: 10px;
+
+    border: 1px solid #cccccc;
+    background-color: #fafafa;
+
+    min-width: 0;
+}
+
+.shop-item h3 {
+    font-size: 14px;
+}
+
+.shop-item p {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.shop-item button {
+    font-size: 10px;
+}
+
+
+/* =========================
+   Achievements画面
+========================= */
+
+.achievement-item {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 10px;
+
+    font-size: 12px;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+
+/* =========================
+   各画面の共通設定
+========================= */
+
+.game-page h2 {
+    font-size: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #cccccc;
+}
+
+
+/* 小さい画面の場合 */
+
+@media (max-width: 700px) {
+
+    .shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================
+   ゲーム画面全体の調整
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--main-text);
+    font-family: Arial, "Meiryo", sans-serif;
+    font-size: 13px;
+}
+
+.game-screen {
+    width: calc(100% - 30px);
+    max-width: 1400px;
+
+    margin: 15px auto;
+    padding: 12px;
+
+    background-color: var(--panel);
+
+    border: 1px solid var(--border-color);
+}
+
+
+/* =========================
+   上部タイトル
+========================= */
+
+.top-bar {
+    min-height: 65px;
+    padding: 10px 12px;
+
+    background-color: var(--sub-panel);
+
+    border: 1px solid var(--border-color);
+}
+
+.top-bar h1 {
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.top-bar p {
+    font-size: 11px;
+    color: var(--sub-text);
+}
+
+
+/* =========================
+   3カラムレイアウト
+========================= */
+
+.game-layout {
+    display: grid;
+
+    grid-template-columns:
+        170px
+        minmax(0, 1fr)
+        205px;
+
+    gap: 8px;
+
+    align-items: start;
+}
+
+
+/* =========================
+   左側メニュー
+========================= */
+
+.side-menu {
+    padding: 8px;
+
+    background-color: var(--sub-panel);
+
+    border: 1px solid var(--border-color);
+}
+
+.side-menu h2 {
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.menu-buttons {
+    gap: 4px;
+}
+
+.menu-buttons button {
+    text-align: left;
+    min-height: 32px;
+    padding: 6px 8px;
+
+    background-color: #ffffff;
+
+    border: 1px solid var(--border-color);
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   中央メイン画面
+========================= */
+
+.main-content {
+    min-width: 0;
+    padding: 8px;
+
+    background-color: var(--panel);
+
+    border: 1px solid var(--border-color);
+}
+
+.main-content h2 {
+    font-size: 17px;
+    font-weight: normal;
+}
+
+
+/* =========================
+   アクションパネル
+========================= */
+
+.action-columns {
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 6px;
+}
+
+.action-column {
+    min-width: 0;
+    padding: 6px;
+
+    background-color: var(--sub-panel);
+
+    border: 1px solid var(--border-color);
+}
+
+.action-column h3 {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.action-column button {
+    min-height: 38px;
+    padding: 6px 4px;
+
+    font-size: 11px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+    border: 1px solid #aaaaaa;
+    border-radius: 0;
+}
+
+
+/* =========================
+   右側ステータス
+========================= */
+
+.status-panel {
+    padding: 8px;
+
+    background-color: var(--sub-panel);
+
+    border: 1px solid var(--border-color);
+}
+
+.status-panel h2 {
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.status-panel p {
+    font-size: 11px;
+    line-height: 1.5;
+    padding: 5px 2px;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+
+/* =========================
+   下部ログ
+========================= */
+
+.game-log {
+    margin-top: 8px;
+    padding: 10px;
+
+    background-color: var(--sub-panel);
+
+    border: 1px solid var(--border-color);
+}
+
+
+/* =========================
+   画面幅への対応
+========================= */
+
+@media (max-width: 1050px) {
+
+    .game-layout {
+        grid-template-columns:
+            150px
+            minmax(0, 1fr);
+    }
+
+    .status-panel {
+        grid-column: 1 / -1;
+    }
+
+    .action-columns {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .action-columns {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .side-menu {
+        grid-column: 1;
+    }
+
+    .menu-buttons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .status-panel {
+        grid-column: 1;
+    }
+
+}
+
